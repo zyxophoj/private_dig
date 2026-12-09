@@ -81,7 +81,7 @@ func (dw *dir_watcher) Start_watching(cheeves chan<- *Achievement) error {
 				if !ok {
 					return
 				}
-				if event.Has(fsnotify.Write) {
+				if event.Has(fsnotify.Write) || event.Has(fsnotify.Create) {
 					if strings.HasSuffix(strings.ToUpper(event.Name), ".SAV") || strings.HasSuffix(strings.ToUpper(event.Name), ".PRS") {
 						// Wait until Privateer itself has finished writing to the file
 						// This may overwrite an existing task time (if it does, that old time is no longer valid anyway)
