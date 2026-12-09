@@ -39,7 +39,11 @@ type Priv_ach interface {
 }
 
 func New_watcher(dir string) Priv_ach {
-	return &dir_watcher{dir, "", nil, state_type{}}
+	return &dir_watcher{dir, "", nil, state_type{
+		map[string]map[string]bool{},
+		map[string]map[tables.BASE_ID]bool{},
+		map[string]*uint8{},
+	}}
 }
 
 type dir_watcher struct {
